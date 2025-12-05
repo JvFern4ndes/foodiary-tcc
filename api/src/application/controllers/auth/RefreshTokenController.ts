@@ -1,0 +1,44 @@
+import { Controller } from '@application/contracts/Controller';
+import { RefreshTokenUseCase } from '@application/usecases/auth/RefreshTokenUseCase';
+import { Injectable } from '@kernel/decorators/Injectable';
+import { Schema } from '@kernel/decorators/Schema';
+import { RefreshTokenBody, RefreshTokenSchema } from './schemas/RefreshTokenSchema';
+
+@Injectable()
+@Schema(RefreshTokenSchema)
+export class RefreshTokenController extends Controller<'public', RefreshTokenController.Response> {
+	constructor(private readonly refreshTokenUseCase: RefreshTokenUseCase) {
+		super();
+	}
+
+	protected override async handle(
+		{ body }: Controller.Request<'public', RefreshTokenBody>,
+	): Promise<Controller.Response<RefreshTokenController.Response>> {
+
+		const {
+			accessToken,
+			refreshToken,
+		} = await this.refreshTokenUseCase.execute({
+			refreshToken: body.refreshToken,
+		});
+
+		return {
+			statusCode: 200,
+			body: {
+				accessToken,
+				refreshToken,
+			},
+		};
+	}
+}
+
+export namespace RefreshTokenController {
+	export type Input = {
+		refreshToken: string
+	}
+
+	export type Response = {
+		accessToken: string
+		refreshToken: string
+	}
+}

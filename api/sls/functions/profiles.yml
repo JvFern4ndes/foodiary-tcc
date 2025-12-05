@@ -1,0 +1,17 @@
+updateProfile:
+  handler: src/main/functions/profiles/updateProfile.handler
+  events:
+    - httpApi:
+        method: PUT
+        path: /profiles
+        authorizer:
+          name: CognitoAuthorizer
+
+updateProfilePhoto:
+  handler: src/main/functions/profiles/updateProfilePhoto.handler
+  events:
+    - httpApi:
+        method: POST
+        path: /profiles/photo
+        authorizer:
+          name: CognitoAuthorizer
